@@ -1,0 +1,13 @@
+FROM oven/bun:1.3.14-alpine
+
+# ffmpeg is the actual transcoding engine — fluent-ffmpeg is just a JS wrapper around it
+RUN apk add --no-cache ffmpeg
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+
+COPY . .
+
+CMD ["bun", "run", "workers/transcoder.worker.ts"]
